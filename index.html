@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trips from 30th Street</title>
-<meta name="claude:search" content="A gift page showing day and weekend train trips from Philadelphia's 30th Street Station on the Northeast Regional, paid for with a train gift card. It has a departure board, a schematic corridor map with moving trains, summary tiles, and destination cards with ride times, estimated fares against the card balance, things to do and upcoming events. Clean light and dark app-style dashboard with an accent colour picker.">
+<meta name="claude:search" content="A gift page showing day and weekend train trips from Philadelphia's 30th Street Station on the Northeast Regional, paid for with a train gift card. It has a departure board, a schematic corridor map with moving trains, summary tiles, and destination cards with ride times, estimated fares against the card balance, things to do and January events. Clean light and dark app-style dashboard with an accent colour picker.">
 <style>
 /* === DESIGN TOKENS (from ui-design skill) === */
 :root,
@@ -546,12 +546,14 @@ body {
 .fit span:last-child { color: var(--text-secondary); }
 .todo { margin: 0; padding-left: var(--space-4); color: var(--text-secondary); }
 .todo li { margin: 2px 0; }
-.ev { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--divider); align-items: center; }
+.ev { color: inherit; text-decoration: none; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--divider); align-items: center; }
 .ev:first-of-type { border-top: 0; }
 .ev .day { text-align: center; background: var(--surface-sunken); border-radius: var(--radius-sm); padding: var(--space-1) 0; line-height: 1.1; }
 .ev .day b { display: block; font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
 .ev .day small { font-size: var(--text-xs); color: var(--text-tertiary); }
 .ev .what { font-size: var(--text-sm); font-weight: 590; }
+.ev:hover .what, .ev:focus-visible .what { color: var(--accent); }
+.ev:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
 .ev .where { display: block; font-size: var(--text-xs); color: var(--text-tertiary); font-weight: 400; }
 .recipe-card .atlas-button { margin-top: auto; min-height: 44px; width: 100%; }
 .atlas-button, .atlas-chip, .theme-toggle, .atlas-nav-item { min-height: 36px; }
@@ -666,7 +668,7 @@ body {
           </div>
         </div>
         <div class="directory-grid" id="cards"></div>
-        <p class="note">Fares are rough estimates and change with demand. Events are placeholders for now.</p>
+        <p class="note">Fares are rough estimates and change with demand. January events were checked in December 2026; confirm dates before booking. Tap an event for details.</p>
       </section>
 
       <section class="atlas-card" style="padding:var(--space-5);">
@@ -694,10 +696,22 @@ const ROUTE=/northeast regional/i;
 
 /* ---------- Destinations ---------- */
 const D=[
- {code:'WIL',name:'Wilmington',ride:'20 min',mins:20,fare:10,col:'var(--c-green)',todo:['Walk the Riverfront','Delaware Art Museum','Brandywine Valley gardens'],ev:[['Jan','17','Winter jazz night','Downtown club'],['Jan','24','Comedy showcase','Riverfront theater'],['Feb','7','Brewery tour','Market Street']]},
- {code:'BAL',name:'Baltimore',ride:'1 hr 10 min',mins:70,fare:15,col:'var(--c-orange)',todo:['National Aquarium','Fells Point waterfront','Lexington Market'],ev:[['Jan','31','Indie rock show','Concert hall'],['Feb','14','Valentine’s symphony','Symphony hall'],['Feb','21','College basketball','Arena']]},
- {code:'NYP',name:'New York',ride:'1 hr 20 min',mins:80,fare:20,col:'var(--c-blue)',todo:['High Line to Chelsea Market','Central Park','Broadway rush tickets'],ev:[['Jan','23','Late-night comedy','Greenwich Village'],['Feb','6','Hockey game','Midtown arena'],['Feb','13','Pop concert','Brooklyn venue']]},
- {code:'WAS',name:'Washington',ride:'1 hr 55 min',mins:115,fare:22,col:'var(--c-purple)',todo:['Smithsonian museums (free)','National Mall at sunset','Union Market'],ev:[['Jan','30','Jazz brunch','U Street'],['Feb','8','Hockey game','Downtown arena'],['Feb','20','Theater premiere','Penn Quarter']]}
+ {code:'WIL',name:'Wilmington',ride:'20 min',mins:20,fare:10,col:'var(--c-green)',todo:['Walk the Riverfront','Delaware Art Museum','Brandywine Valley gardens'],ev:[
+  ['Jan','Late','Pyle and the Pre-Raphaelites','Delaware Art Museum · final weeks','https://delart.org/event/pyle-and-the-pre-raphaelites/'],
+  ['Jan','30','Murder-mystery dinner show','The Dinner Detective · Saturday night','https://www.broadwayworld.com/delaware/regionalshows/2'],
+  ['Jan','30','Ani DiFranco live','The Grand Opera House · 8 pm','https://www.thegrandwilmington.org/']]},
+ {code:'BAL',name:'Baltimore',ride:'1 hr 10 min',mins:70,fare:15,col:'var(--c-orange)',todo:['National Aquarium','Fells Point waterfront','Lexington Market'],ev:[
+  ['Jan','5–10','The Sound of Music','Hippodrome Theatre · new national tour','https://www.broadwayworld.com/article/MAYBE-HAPPY-ENDING-HAMILTON-THE-OUTSIDERS-And-More-Lead-Hippodromes-20262027-Broadway-Season-20260115'],
+  ['Jan','14','Swan Lake','Hippodrome Theatre · 7 pm','https://baltimore.org/event/swan-lake-in-baltimore/'],
+  ['Jan','Late','Winter Restaurant Week','Prix-fixe menus citywide · 2027 dates TBA','https://godowntownbaltimore.com/']]},
+ {code:'NYP',name:'New York',ride:'1 hr 20 min',mins:80,fare:20,col:'var(--c-blue)',todo:['High Line to Chelsea Market','Central Park','Broadway rush tickets'],ev:[
+  ['Jan','15','Winter Jazzfest Manhattan Marathon','One wristband, a dozen downtown clubs','https://www.winterjazzfest.com/'],
+  ['Jan','19+','Broadway Week: 2-for-1 tickets','Jan 19 – Feb 11 · made for two','https://www.nyctourism.com/broadway-week/'],
+  ['Jan','Late','Winter Restaurant Week','Prix-fixe menus · 2027 dates TBA','https://www.nyctourism.com/restaurant-week/']]},
+ {code:'WAS',name:'Washington',ride:'1 hr 55 min',mins:115,fare:22,col:'var(--c-purple)',todo:['Smithsonian museums (free)','National Mall at sunset','Union Market'],ev:[
+  ['Jan','21','Free jazz: George Gershwin','Kennedy Center REACH · 6 pm, no tickets','https://www.kennedy-center.org/whats-on/millennium-stage/2027/january/george-gershwin-dalessandro/'],
+  ['Jan','28','Free chamber music night','Kennedy Center REACH · 6 pm, no tickets','https://www.kennedy-center.org/whats-on/millennium-stage/2027/january/nso-youth-fellows28/'],
+  ['Jan','Late','Winter Restaurant Week','200+ restaurants · 2027 dates TBA','https://washington.org/node/18521']]}
 ];
 const byCode=Object.fromEntries(D.map(d=>[d.code,d]));
 
@@ -880,7 +894,7 @@ cards.innerHTML=D.map((d,i)=>{const rt=d.fare*4,pct=Math.round(rt/120*100),left=
   <div><div class="lbl">Round trip for two</div><div class="bar"><i style="width:${pct}%"></i></div>
    <div class="fit"><span>About $${rt}</span><span>$${left} left for another trip</span></div></div>
   <div><div class="lbl">Things to do</div><ul class="todo">${d.todo.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-  <div><div class="lbl">Coming up</div>${d.ev.map(e=>`<div class="ev"><div class="day"><b>${e[1]}</b><small>${e[0]}</small></div><div class="what">${e[2]}<span class="where">${e[3]}</span></div></div>`).join('')}</div>
+  <div><div class="lbl">In January</div>${d.ev.map(e=>`<a class="ev" href="${e[4]}" target="_blank" rel="noopener"><div class="day"><b>${e[1]}</b><small>${e[0]}</small></div><div class="what">${e[2]}<span class="where">${e[3]}</span></div></a>`).join('')}</div>
   <button class="atlas-button atlas-button--secondary pk" type="button">Choose ${d.name}</button>
  </article>`}).join('');
 const cs=[...cards.children];
